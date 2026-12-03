@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>四張海報・兩秒印象測驗</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe6;--ink:#1c1b19;--muted:#6b665c;--card:#fffdf8;--line:#d9d2c2;
+  --adv:#e4572e;--stb:#2e6f95;--cre:#6a4c93;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#16150f;--ink:#f1ece0;--muted:#a49e90;--card:#211f17;--line:#3a372b;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#16150f;--ink:#f1ece0;--muted:#a49e90;--card:#211f17;--line:#3a372b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;min-height:100vh;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,.ptitle{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900}
+h1{font-size:clamp(32px,8vw,56px);line-height:1.15;margin:12px 0}
+.lead{color:var(--muted);max-width:32em}
+.go{position:relative;overflow:hidden;color:#2a2c30;border:1px solid #868a92;padding:14px 48px;border-radius:14px;font:inherit;font-size:20px;font-weight:900;letter-spacing:.25em;text-indent:.25em;cursor:pointer;margin-top:12px;background:linear-gradient(180deg,#fdfdfe 0%,#d5d8dd 18%,#9da2aa 48%,#c8cbd1 52%,#eff1f4 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.25),0 4px 0 #6b6f76,0 9px 16px rgba(0,0,0,.3);text-shadow:0 1px 0 rgba(255,255,255,.85);transition:transform .1s,box-shadow .1s,filter .15s}
+.go::before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:sheen 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{left:-70%}55%,100%{left:130%}}
+.go:hover{filter:brightness(1.07)}
+.go:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.25),0 0 0 #6b6f76,0 3px 6px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){.go::before{animation:none}}
+:focus-visible{outline:3px solid var(--stb);outline-offset:3px}
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.q{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(20px,5vw,28px);margin:0}
+.clock{font-family:"Noto Serif TC",serif;font-weight:900;font-size:40px;min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+.clock.hot{color:var(--adv)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.poster{position:relative;border:0;border-radius:6px;aspect-ratio:3/4;padding:14px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font:inherit;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+.poster .em{font-size:clamp(48px,14vw,96px);line-height:1;text-align:center;margin-top:8%}
+.ptitle{font-size:clamp(18px,5vw,28px);line-height:1.2;display:block}
+.pslogan{font-size:clamp(12px,3vw,14px);opacity:.92;display:block;margin-top:4px}
+.poster::after{content:"";position:absolute;right:-30%;top:-20%;width:80%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.c-adv{background:var(--adv)}.c-stb{background:var(--stb)}.c-soc{background:#c68a00}.c-cre{background:var(--cre)}
+button.poster{cursor:pointer;transition:transform .12s}button.poster:active{transform:scale(.97)}
+.mini{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mini .poster{width:84px;padding:6px;flex:none}
+.mini .poster .em{font-size:36px;margin:0}
+.mini .poster::after{display:none}
+.reasons{display:grid;gap:10px}
+.reason{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;font-size:17px;cursor:pointer}
+.reason:hover{border-color:var(--ink)}
+.sym{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:24px;font-weight:700}
+.step{color:var(--muted);font-size:14px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.center{text-align:center}
+.rules{max-width:32em;margin:20px auto;text-align:left}
+.rules ol{margin:0;padding-left:1.4em}
+.rules li{margin:6px 0}
+.hidden{display:none}
+@media (min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="start" class="center">
+    <h1>兩秒看四張海報</h1>
+    <p class="lead" style="margin:0 auto">測試你對畫面的第一印象。答案沒有對錯，憑直覺回答就好。</p>
+    <div class="card rules">
+      <h2 style="font-size:20px;margin:0 0 8px">遊戲規則</h2>
+      <ol>
+        <li>按下「開始」後，四張海報會同時出現，只有 2 秒，不能點選，專心看就好。</li>
+        <li>時間到，海報會全部消失。</li>
+        <li>第 1 題：四張海報會再次出現，位置會被打亂，點選你印象最深的那一張。</li>
+        <li>第 2 題：選出你對它印象最深的原因，選項用 ●▲■★ 符號表示。</li>
+        <li>最後會看到你的答案，可以再玩一次。</li>
+      </ol>
+    </div>
+    <p class="lead" style="margin:0 auto;font-size:14px">完成後會匿名記錄你的選擇，不含姓名。</p>
+    <button class="go" id="goBtn">開始</button>
+  </section>
+
+  <section id="look" class="hidden">
+    <div class="hud">
+      <p class="q">看仔細，只有一次機會</p>
+      <div class="clock" id="clock">2.0</div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="q1" class="hidden">
+    <p class="step">第 1 題，共 2 題</p>
+    <h2 style="font-size:clamp(22px,6vw,32px);margin:0 0 14px">你對哪一張海報印象最深？</h2>
+    <div class="grid" id="opts1"></div>
+  </section>
+
+  <section id="q2" class="hidden">
+    <p class="step">第 2 題，共 2 題</p>
+    <div class="mini" id="mini"></div>
+    <h2 style="font-size:clamp(22px,6vw,32px);margin:0 0 14px">為什麼對它印象最深？</h2>
+    <div class="reasons" id="opts2"></div>
+  </section>
+
+  <section id="result" class="hidden">
+    <h2 style="font-size:clamp(26px,7vw,40px);margin:8px 0">你的答案</h2>
+    <div class="card" id="rBox"></div>
+    <button class="go" id="againBtn">再玩一次</button>
+  </section>
+</div>
+
+<script>
+const LIMIT=2;
+const POSTERS=[
+  ["adv","🏔️","凌晨登山","在山頂等日出"],
+  ["stb","🛋️","宅在家","追劇配熱茶"],
+  ["soc","🎉","朋友派對","今晚不回家"],
+  ["cre","🖼️","看藝術展","被畫面震撼"]
+];
+const SYMS=["●","▲","■","★"];
+const REASONS=[
+  ["●","顏色吸引我"],
+  ["▲","圖案和主題我有興趣"],
+  ["■","標語說中了我"],
+  ["★","沒什麼原因，就是有印象"]
+];
+const $=id=>document.getElementById(id);
+let raf=0,t0=0,chosen=null,reason=null;
+
+function show(id){["start","look","q1","q2","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function optBtn(sym,txt,fn){
+  const b=document.createElement("button");
+  b.className="reason";
+  b.innerHTML=`<span class="sym" aria-hidden="true">${sym}</span><span>${txt}</span>`;
+  b.onclick=fn;return b;
+}
+
+$("goBtn").onclick=start;
+$("againBtn").onclick=start;
+
+function start(){
+  chosen=null;reason=null;
+  const g=$("grid");g.innerHTML="";
+  shuffle(POSTERS).forEach(p=>{
+    const d=document.createElement("div");
+    d.className="poster c-"+p[0];
+    d.innerHTML=`<span class="em" aria-hidden="true">${p[1]}</span><span><span class="ptitle">${p[2]}</span><span class="pslogan">${p[3]}</span></span>`;
+    g.appendChild(d);
+  });
+  show("look");
+  t0=performance.now();cancelAnimationFrame(raf);tick();
+}
+function tick(){
+  const left=Math.max(0,LIMIT-(performance.now()-t0)/1000);
+  $("clock").textContent=left.toFixed(1);
+  $("clock").classList.toggle("hot",left<=1);
+  $("barFill").style.transform=`scaleX(${left/LIMIT})`;
+  if(left<=0){$("grid").innerHTML="";askImpression();return}
+  raf=requestAnimationFrame(tick);
+}
+function askImpression(){
+  const o=$("opts1");o.innerHTML="";
+  shuffle(POSTERS).forEach(p=>{
+    const b=document.createElement("button");
+    b.className="poster c-"+p[0];
+    b.setAttribute("aria-label",p[2]+"，"+p[3]);
+    b.innerHTML=`<span class="em" aria-hidden="true">${p[1]}</span><span><span class="ptitle">${p[2]}</span><span class="pslogan">${p[3]}</span></span>`;
+    b.onclick=()=>{chosen=p;askReason()};
+    o.appendChild(b);
+  });
+  show("q1");
+}
+function askReason(){
+  $("mini").innerHTML=`<div class="poster c-${chosen[0]}" aria-hidden="true"><span class="em">${chosen[1]}</span></div><div><b>你選了「${chosen[2]}」</b></div>`;
+  const o=$("opts2");o.innerHTML="";
+  REASONS.forEach(([s,t])=>o.appendChild(optBtn(s,t,()=>{reason=[s,t];finish()})));
+  show("q2");
+}
+// 把 Formspree 給你的網址貼在下面的引號中，例如 "https://formspree.io/f/xxxxxxxx"
+const FORM_URL="https://formspree.io/f/mwlbekro";
+async function save(){
+  const st=$("saveState");
+  if(!FORM_URL){st.textContent="（尚未設定收集網址，答案沒有被記錄）";return}
+  try{
+    const res=await fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({海報:chosen[2],原因:reason[0]+" "+reason[1],時間:new Date().toISOString()})});
+    st.textContent=res.ok?"已匿名記錄你的答案，謝謝！":"（記錄失敗，答案沒有被儲存）";
+  }catch(e){st.textContent="（記錄失敗，答案沒有被儲存）"}
+}
+function finish(){
+  $("rBox").innerHTML=`<p style="margin:0 0 8px"><b>印象最深：</b>${chosen[1]} ${chosen[2]}（${chosen[3]}）</p>
+  <p style="margin:0"><b>原因：</b><span style="font-size:22px">${reason[0]}</span> ${reason[1]}</p><p id="saveState" class="lead" style="margin:12px 0 0;font-size:14px">記錄中…</p>`;
+  show("result");
+  save();
+}
+</script>
+</body>
+</html>
